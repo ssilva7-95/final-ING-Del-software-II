@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Tecnológico - Portal de Consulta</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: rgba(17, 24, 39, 0.7);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-glow: rgba(99, 102, 241, 0.2);
+            --hardware-color: #3b82f6;
+            --software-color: #10b981;
+            --redes-color: #f59e0b;
+            --otros-color: #6b7280;
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 90%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), #4338ca);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .logo-icon i {
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, #a5b4fc, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--surface-border);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 2.5rem auto 1.5rem auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+            background: linear-gradient(to right, #ffffff, #d1d5db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.5;
+        }
+
+        /* Dashboard Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-icon.total { background: rgba(99, 102, 241, 0.1); color: var(--primary); }
+        .stat-icon.hw { background: rgba(59, 130, 246, 0.1); color: var(--hardware-color); }
+        .stat-icon.sw { background: rgba(16, 185, 129, 0.1); color: var(--software-color); }
+        .stat-icon.net { background: rgba(245, 158, 11, 0.1); color: var(--redes-color); }
+        .stat-icon.other { background: rgba(107, 114, 128, 0.1); color: var(--otros-color); }
+
+        .stat-details h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-details p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* Filter and Search Section */
+        .search-section {
+            max-width: 1200px;
+            margin: 0 auto 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .search-bar-container {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .search-input-wrapper input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--surface-border);
+            padding: 0.85rem 1rem 0.85rem 3rem;
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input-wrapper input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .category-filter-pills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--surface-border);
+            color: var(--text-secondary);
+            padding: 0.5rem 1.1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pill-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .pill-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .submit-search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .submit-search-btn:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transform: translateY(-1px);
+        }
+
+        .reset-search-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-border);
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .reset-search-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Products Grid */
+        .catalog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem 1.5rem;
+            flex-grow: 1;
+        }
+
+        .catalog-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .catalog-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .catalog-header span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            border: 1px solid var(--surface-border);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3);
+        }
+
+        .product-card-image {
+            height: 180px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background: rgba(15, 23, 42, 0.4);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .product-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-card-image img {
+            transform: scale(1.05);
+        }
+
+        /* Abstract Gradient Placeholder */
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.15;
+            background-size: 20px 20px;
+            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+        }
+
+        .image-placeholder.hardware { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+        .image-placeholder.software { background: linear-gradient(135deg, #065f46, #10b981); }
+        .image-placeholder.redes { background: linear-gradient(135deg, #92400e, #f59e0b); }
+        .image-placeholder.otros { background: linear-gradient(135deg, #374151, #6b7280); }
+
+        .placeholder-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .placeholder-text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .product-card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge.hardware { background: rgba(59, 130, 246, 0.12); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .badge.software { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge.redes { background: rgba(245, 158, 11, 0.12); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .badge.otros { background: rgba(107, 114, 128, 0.12); color: #d1d5db; border: 1px solid rgba(107, 114, 128, 0.2); }
+
+        .code-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-card-body h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .product-description {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin-bottom: 1.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .product-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .price-container span {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .price-container h5 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .view-detail-link {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            border: 1px solid var(--surface-border);
+        }
+
+        .product-card:hover .view-detail-link {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* No Data View */
+        .no-data-card {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 5rem 2rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .no-data-card i {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .no-data-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-data-card p {
+            color: var(--text-secondary);
+            max-width: 380px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* Modern Product Inspector Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 650px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            transform: translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .modal-image-wrapper {
+            height: 280px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-body h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-grid-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .info-block span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-block p {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .info-block p.modal-price {
+            font-size: 1.5rem;
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--surface-border);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: rgba(11, 15, 25, 0.5);
+            margin-top: auto;
+        }
+
+        footer i {
+            color: #ef4444;
+            margin: 0 0.25rem;
+        }
+
+        /* Responsive changes */
+        @media (max-width: 640px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .modal-grid-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Glassmorphic Nav -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TechInventory</h1>
+                    <span>Portal de Consulta Pública</span>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <a href="/admin/" class="admin-btn">
+                    <i class="fa-solid fa-lock"></i> Acceso Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge">
+            <i class="fa-solid fa-sparkles"></i> Prototipo de Examen Parcial
+        </div>
+        <h2>Sistema de Inventario Tecnológico</h2>
+        <p>Una plataforma integrada y moderna para la categorización, búsqueda y auditoría de activos y productos tecnológicos.</p>
+    </header>
+
+    <!-- Dashboard Statistics -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon total">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ total_count }}</h3>
+                <p>Total Items</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon hw">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ hardware_count }}</h3>
+                <p>Hardware</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon sw">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ software_count }}</h3>
+                <p>Software</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon net">
+                <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ redes_count }}</h3>
+                <p>Redes</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon other">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div class="stat-details">
+                <h3>{{ otros_count }}</h3>
+                <p>Otros</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Categorization Dashboard -->
+    <section class="search-section">
+        <div class="search-bar-container">
+            <form method="GET" action="/" class="search-form" id="searchForm">
+                <!-- Retener filtro de categoría al buscar por texto -->
+                <input type="hidden" name="categoria" id="categoriaInput" value="{{ selected_categoria|default:'Todas' }}">
+
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" name="q" placeholder="Buscar por código o nombre del producto..." value="{{ query }}">
+                </div>
+
+                <!-- Category selection via quick pills -->
+                <div class="category-filter-pills">
+                    <button type="button" class="pill-btn {% if selected_categoria == 'Todas' or not selected_categoria %}active{% endif %}" onclick="selectCategory('Todas')">
+                        <i class="fa-solid fa-layer-group"></i> Todos
+                    </button>
+                    <button type="button" class="pill-btn {% if selected_categoria == 'Hardware' %}active{% endif %}" onclick="selectCategory('Hardware')">
+                        <i class="fa-solid fa-microchip"></i> Hardware
+                    </button>
+                    <button type="button" class="pill-btn {% if selected_categoria == 'Software' %}active{% endif %}" onclick="selectCategory('Software')">
+                        <i class="fa-solid fa-code"></i> Software
+                    </button>
+                    <button type="button" class="pill-btn {% if selected_categoria == 'Redes' %}active{% endif %}" onclick="selectCategory('Redes')">
+                        <i class="fa-solid fa-network-wired"></i> Redes
+                    </button>
+                    <button type="button" class="pill-btn {% if selected_categoria == 'Otros' %}active{% endif %}" onclick="selectCategory('Otros')">
+                        <i class="fa-solid fa-cubes"></i> Otros
+                    </button>
+                </div>
+
+                <button type="submit" class="submit-search-btn">
+                    <i class="fa-solid fa-sliders"></i> Aplicar Filtros
+                </button>
+
+                {% if query or selected_categoria and selected_categoria != 'Todas' %}
+                    <a href="/" class="reset-search-btn">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Restablecer
+                    </a>
+                {% endif %}
+            </form>
+        </div>
+    </section>
+
+    <!-- Main Products Catalog -->
+    <main class="catalog-container">
+        <div class="catalog-header">
+            <h3>Catálogo de Productos</h3>
+            <span>{{ productos|length }} resultado(s)</span>
+        </div>
+
+        {% if productos %}
+            <div class="products-grid">
+                {% for producto in productos %}
+                    <div class="product-card" onclick="openInspector({
+                        nombre: '{{ producto.nombre|escapejs }}',
+                        codigo: '{{ producto.codigo|escapejs }}',
+                        categoria: '{{ producto.categoria|escapejs }}',
+                        precio: '{{ producto.precio|escapejs }}',
+                        descripcion: '{{ producto.descripcion|escapejs|default:"" }}',
+                        fecha: '{{ producto.fecha_creacion|date:"d/m/Y H:i" }}',
+                        imageUrl: '{% if producto.imagen %}{{ producto.imagen.url }}{% endif %}'
+                    })">
+                        <!-- Image Container with beautiful custom gradient placeholder fallback -->
+                        <div class="product-card-image">
+                            {% if producto.imagen %}
+                                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                            {% else %}
+                                {% if producto.categoria == "Hardware" %}
+                                    <div class="image-placeholder hardware">
+                                        <div class="placeholder-icon"><i class="fa-solid fa-microchip"></i></div>
+                                        <div class="placeholder-text">Hardware</div>
+                                    </div>
+                                {% elif producto.categoria == "Software" %}
+                                    <div class="image-placeholder software">
+                                        <div class="placeholder-icon"><i class="fa-solid fa-code"></i></div>
+                                        <div class="placeholder-text">Software</div>
+                                    </div>
+                                {% elif producto.categoria == "Redes" %}
+                                    <div class="image-placeholder redes">
+                                        <div class="placeholder-icon"><i class="fa-solid fa-network-wired"></i></div>
+                                        <div class="placeholder-text">Redes</div>
+                                    </div>
+                                {% else %}
+                                    <div class="image-placeholder otros">
+                                        <div class="placeholder-icon"><i class="fa-solid fa-cubes"></i></div>
+                                        <div class="placeholder-text">Otros</div>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+
+                        <div class="product-card-body">
+                            <div class="product-meta">
+                                {% if producto.categoria == "Hardware" %}
+                                    <span class="badge hardware"><i class="fa-solid fa-microchip"></i> Hardware</span>
+                                {% elif producto.categoria == "Software" %}
+                                    <span class="badge software"><i class="fa-solid fa-code"></i> Software</span>
+                                {% elif producto.categoria == "Redes" %}
+                                    <span class="badge redes"><i class="fa-solid fa-network-wired"></i> Redes</span>
+                                {% else %}
+                                    <span class="badge otros"><i class="fa-solid fa-cubes"></i> Otros</span>
+                                {% endif %}
+                                <span class="code-tag">{{ producto.codigo }}</span>
+                            </div>
+                            <h4>{{ producto.nombre }}</h4>
+                            <p class="product-description">{{ producto.descripcion|default:"Sin descripción técnica provista en la base de datos." }}</p>
+                            
+                            <div class="product-card-footer">
+                                <div class="price-container">
+                                    <span>Valor Unitario</span>
+                                    <h5>${{ producto.precio }}</h5>
+                                </div>
+                                <div class="view-detail-link">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- No data state -->
+            <div class="no-data-card">
+                <i class="fa-solid fa-box-open"></i>
+                <h4>No se encontraron activos tecnológicos</h4>
+                <p>No hay registros disponibles que coincidan con la búsqueda o el filtro seleccionado en este momento.</p>
+            </div>
+        {% endif %}
+    </main>
+
+    <!-- Product Inspector Modal -->
+    <div class="modal" id="inspectorModal" onclick="closeInspector(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeInspector()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-image-wrapper" id="modalImageWrapper">
+                <!-- Dyanmic image or gradient injected via JS -->
+            </div>
+            <div class="modal-body">
+                <div class="modal-header-meta">
+                    <span class="badge" id="modalBadge">Categoria</span>
+                    <span class="code-tag" id="modalCode">CODE-XXXX</span>
+                </div>
+                <h3 id="modalTitle">Nombre de Producto</h3>
+                <p class="modal-description" id="modalDescription">Descripción detallada.</p>
+                <div class="modal-grid-info">
+                    <div class="info-block">
+                        <span>Valor unitario</span>
+                        <p class="modal-price" id="modalPrice">$0.00</p>
+                    </div>
+                    <div class="info-block">
+                        <span>Fecha de Registro</span>
+                        <p id="modalDate">01/01/2026 00:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Sistema de Gestión e Inventario Tecnológico &copy; 2026. Desarrollado con <i class="fa-solid fa-heart"></i> usando Django & Jazzmin.</p>
+    </footer>
+
+    <!-- Interactive JS to manage search pills and inspector modal -->
+    <script>
+        // Pill button handler
+        function selectCategory(category) {
+            document.getElementById('categoriaInput').value = category;
+            document.getElementById('searchForm').submit();
+        }
+
+        // Modal Inspector
+        const modal = document.getElementById('inspectorModal');
+        
+        function openInspector(data) {
+            document.getElementById('modalTitle').innerText = data.nombre;
+            document.getElementById('modalCode').innerText = data.codigo;
+            document.getElementById('modalPrice').innerText = '$' + data.precio;
+            document.getElementById('modalDescription').innerText = data.descripcion ? data.descripcion : 'Sin descripción detallada disponible en el inventario.';
+            document.getElementById('modalDate').innerText = data.fecha;
+            
+            // Set Badge style
+            const badge = document.getElementById('modalBadge');
+            badge.className = `badge ${data.categoria.toLowerCase()}`;
+            badge.innerHTML = `<i class="fa-solid ${getCategoryIcon(data.categoria)}"></i> ${data.categoria}`;
+
+            // Set Image or Placeholder
+            const imageWrapper = document.getElementById('modalImageWrapper');
+            if (data.imageUrl) {
+                imageWrapper.innerHTML = `<img src="${data.imageUrl}" alt="${data.nombre}">`;
+            } else {
+                imageWrapper.innerHTML = `
+                    <div class="image-placeholder ${data.categoria.toLowerCase()}">
+                        <div class="placeholder-icon"><i class="fa-solid ${getCategoryIcon(data.categoria)}"></i></div>
+                        <div class="placeholder-text">${data.categoria}</div>
+                    </div>
+                `;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeInspector(event) {
+            modal.classList.remove('active');
+        }
+
+        function getCategoryIcon(category) {
+            switch(category) {
+                case 'Hardware': return 'fa-microchip';
+                case 'Software': return 'fa-code';
+                case 'Redes': return 'fa-network-wired';
+                default: return 'fa-cubes';
+            }
+        }
+    </script>
+</body>
+</html>

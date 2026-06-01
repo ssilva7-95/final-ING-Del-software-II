@@ -36,6 +36,12 @@ class Producto(models.Model):
         null=True,
         verbose_name="Descripción"
     )
+    imagen = models.ImageField(
+        upload_to='productos/',
+        blank=True,
+        null=True,
+        verbose_name="Imagen del Producto"
+    )
     fecha_creacion = models.DateTimeField(
         auto_now_add=True,
         verbose_name="Fecha de Creación"

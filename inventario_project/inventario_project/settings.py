@@ -199,3 +199,10 @@ JAZZMIN_UI_TWEAKS = {
     }
 }
 
+
+# ==============================================================================
+# MEDIA FILES CONFIGURATION (FOR UPLOADED IMAGES)
+# ==============================================================================
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
